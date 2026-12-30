@@ -29,16 +29,20 @@ Explanation: Choose the third item (value 30, weight 2) and the last item (value
 ## Solution
 
 **Language:** Java  
-**Runtime:** 0.16 s  
+**Runtime:** 0.15 s  
 **Memory:** N/A  
-**Submitted:** 2026-12-30T16:52:00.243Z  
+**Submitted:** 2026-12-30T16:54:31.615Z  
 
 ```java
 class Solution {
     public int knapsack(int W, int val[], int wt[]) {
          int n=val.length;
          int dp[][]=new int[n][W+1];
-         
+         //memoisation
+        //  for(int[] row:dp){
+        //       Arrays.fill(row,-1);
+        //  }
+        // solve(0,cap,val,wt,dp);
          //base case tabulation ke liye all base capactity 
          for(int i=wt[0];i<=W;i++){
              dp[0][i]=val[0];
