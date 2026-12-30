@@ -2,10 +2,23 @@ class Solution {
     public int knapsack(int W, int val[], int wt[]) {
          int n=val.length;
          int dp[][]=new int[n][W+1];
-         for(int[] row:dp){
-               Arrays.fill(row,-1);
+         
+         //base case tabulation ke liye all base capactity 
+         for(int i=wt[0];i<=W;i++){
+             dp[0][i]=val[0];
          }
-         return solve(n-1,W,val,wt,dp);
+         for(int i=1;i<n;i++){
+             for(int cap=0;cap<=W;cap++){
+                 int nottake=dp[i-1][cap];
+                 int take=Integer.MIN_VALUE;
+               //take
+                if(wt[i]<=cap){
+                take=dp[i-1][cap-wt[i]]+val[i];
+               }
+               dp[i][cap]=Math.max(take,nottake);
+             }
+         }
+         return dp[n-1][W];
     }
     public int solve(int i,int cap,int val[],int wt[],int dp[][]){
      
