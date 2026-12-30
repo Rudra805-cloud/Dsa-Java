@@ -58,9 +58,9 @@ The only distinct string is "b". Since there are fewer than 3 distinct strings, 
 ## Solution
 
 **Language:** Java  
-**Runtime:** 7 ms (beats 77.02%)  
-**Memory:** 45.2 MB (beats 86.61%)  
-**Submitted:** 2026-12-30T10:31:30.942Z  
+**Runtime:** 6 ms (beats 97.72%)  
+**Memory:** 45.8 MB (beats 25.42%)  
+**Submitted:** 2026-12-30T10:33:33.153Z  
 
 ```java
 class Solution {
