@@ -8,8 +8,6 @@ Given an integer array `nums`, return *the length of the longest **strictly incr
 
  
 
-Original
-Java
  **Example 1:** 
 
 ```
@@ -49,20 +47,43 @@ Output: 1
 ## Solution
 
 **Language:** Java  
-**Runtime:** 386 ms (beats 12.38%)  
-**Memory:** 237.3 MB (beats 5.64%)  
-**Submitted:** 2026-12-31T14:25:37.317Z  
+**Runtime:** 153 ms (beats 20.17%)  
+**Memory:** 237.2 MB (beats 5.64%)  
+**Submitted:** 2026-12-31T14:47:49.400Z  
 
 ```java
 class Solution {
     public int lengthOfLIS(int[] nums) {
         int n=nums.length;
                      //[ind][preIndex]
-        int dp[][]=new int[n][n+1];
-        for(int it[]:dp){
-            Arrays.fill(it,-1);
-        }
-        return solve(0,nums,dp,-1);
+                     //memoisation
+        // int dp[][]=new int[n][n+1];
+       int dp[][]=new int[n+1][n+1];
+        for(int i = n-1; i >= 0; i--) {
+
+            for(int j = 0; j <= n; j++) {
+
+                int prev = j-1;
+
+                // Not take
+                int nottake = dp[i+1][j];
+
+                // Take
+                int take = 0;
+
+                if(prev == -1 || nums[i] > nums[prev]) {
+                    take = 1 + dp[i+1][i+1];
+                }
+
+                dp[i][j] = Math.max(take, nottake);
+            }
+            }
+        return dp[0][0];
+        //memoistaion 
+        // for(int it[]:dp){
+        //     Arrays.fill(it,-1);
+        // }
+        // return solve(0,nums,dp,-1);
     }
     public int solve(int i,int nums[],int dp[][],int pre){
         int n=nums.length;
